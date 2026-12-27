@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="無人圖書館的 3D 互動體驗：點選設備觀看操作示範，或依服務流程了解還書、預約取書、自助借書、通關借書、討論室預約與平板借用。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lib One 無人圖書館">
+<meta property="og:description" content="無人圖書館的 3D 互動體驗：點選設備觀看操作示範，或依服務流程了解還書、預約取書、自助借書、通關借書、討論室預約與平板借用。">
+<meta property="og:url" content="https://hywebu00.github.io/lib-one-unmanned-library/">
+<meta property="og:image" content="https://hywebu00.github.io/lib-one-unmanned-library/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B5D3B">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<title>Lib One 無人圖書館</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body data-mode="home">
+<canvas id="stage" role="img" aria-label="無人圖書館 3D 場景，可拖曳旋轉"></canvas>
+<div id="lines" aria-hidden="true"></div>
+<div id="labels"></div>
+
+<header>
+  <button id="home" type="button" aria-label="Lib One 無人圖書館，回到全館"><img src="assets/logo.png" alt=""><b>無人圖書館</b></button>
+  <nav>
+    <button id="map" type="button" aria-pressed="true">全館</button>
+    <button id="list" type="button" aria-expanded="false" aria-controls="drawer">設備</button>
+    <button id="night" type="button" aria-pressed="false">夜間</button>
+  </nav>
+</header>
+
+<section id="panel">
+  <div id="start">
+    <div class="top"><h1>點選設備觀看示範，或選擇服務流程</h1><div id="who" role="group" aria-label="選擇讀者角色"></div></div>
+    <div id="routes"></div>
+  </div>
+  <div id="play">
+    <ol id="track" aria-label="步驟"></ol>
+    <div class="bar"><p id="where"></p><button class="x" id="quit" type="button">離開</button></div>
+    <p id="say" aria-live="polite"></p>
+    <div id="acts"></div>
+  </div>
+</section>
+
+<aside id="drawer" hidden aria-label="設備清單">
+  <div class="top"><h2>設備清單</h2><button class="x" id="drawerx" type="button">關閉</button></div>
+  <div id="groups"></div>
+</aside>
+
+<div id="load">
+  <img src="assets/poster.webp" alt="無人圖書館全景">
+  <div><img src="assets/logo.png" alt="Lib One"><strong>無人圖書館</strong><span id="pct">載入場景 0%</span><i><em id="bar"></em></i></div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
